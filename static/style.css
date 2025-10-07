@@ -1,0 +1,137 @@
+/*
+	Project-wide stylesheet for Loan Approval Project
+	- Clean blue/white theme
+	- Consistent cards, forms, buttons, hero, navbar, dashboard/admin/result
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root{
+	--blue-50: #e9f2ff;
+	--blue-100: #cfe4ff;
+	--blue-300:#66a8ff;
+	--blue-500:#0d6efd;
+	--blue-600:#0b5ed7;
+	--blue-700:#0a58ca;
+	--muted-bg:#f8f9fa;
+	--card-bg:#ffffff;
+	--text-dark:#0b1b2b;
+	--muted-text:#6c757d;
+	--radius:10px;
+	--max-width:1200px;
+}
+
+/* Base layout */
+*{box-sizing:border-box}
+body{
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+	background:var(--muted-bg);
+	color:var(--text-dark);
+	margin:0;
+	-webkit-font-smoothing:antialiased;
+}
+
+a{color:var(--blue-500); text-decoration:none}
+a:hover{color:var(--blue-700)}
+
+.container, .container-hero{max-width:var(--max-width); margin:0 auto; padding:0 20px}
+
+/* Navbar */
+.navbar{background:transparent !important; padding:18px 0}
+.navbar .navbar-brand{font-weight:600; color:var(--text-dark);}
+
+/* HERO */
+.container-hero{margin-top:28px}
+.hero{display:flex; gap:30px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+.hero-left{flex:1 1 60%; min-width:260px}
+.hero-right{flex:0 1 36%; min-width:260px; display:flex; justify-content:center}
+.hero-title{font-size:clamp(2rem,6vw,4rem); line-height:1.02; margin:0 0 12px; font-weight:700}
+.hero-lead{font-size:1.02rem; color:var(--muted-text); margin:0 0 22px; max-width:60ch}
+.hero-cta{display:inline-block; padding:12px 20px; border-radius:12px; color:#fff; background:linear-gradient(180deg,var(--blue-500),var(--blue-600)); box-shadow:0 10px 30px rgba(13,110,253,0.12); font-weight:600}
+.hero-cta:hover{transform:translateY(-2px); box-shadow:0 14px 40px rgba(13,110,253,0.16)}
+
+/* Cards */
+.card, .info-card{background:var(--card-bg); border-radius:var(--radius); box-shadow:0 8px 24px rgba(2,6,23,0.06); border:1px solid rgba(2,6,23,0.04)}
+.info-card{padding:18px; max-width:380px}
+.info-card h5{margin:0 0 6px}
+.info-card p{margin:0; color:var(--muted-text)}
+
+/* Central card wrapper for forms/results */
+.card-centered{max-width:920px; margin:28px auto; padding:22px; background:var(--card-bg); border-radius:calc(var(--radius) + 4px); box-shadow:0 12px 32px rgba(13,110,253,0.06)}
+
+/* Forms */
+form{width:100%}
+label{display:block; font-weight:600; margin-bottom:6px}
+input[type="text"], input[type="number"], input[type="email"], select, textarea{
+	width:100%; padding:10px 12px; border:1px solid #e6e9ee; border-radius:8px; transition:box-shadow .12s ease, border-color .12s ease; background:#fff
+}
+input:focus, select:focus, textarea:focus{outline:none; border-color:var(--blue-500); box-shadow:0 0 0 6px rgba(13,110,253,0.06)}
+.form-row{display:flex; gap:12px}
+.form-row .col{flex:1}
+
+/* Buttons */
+.btn{cursor:pointer; display:inline-block}
+.btn-primary{background:linear-gradient(180deg,var(--blue-500),var(--blue-600)); color:#fff; border:none; padding:10px 16px; border-radius:10px; font-weight:600}
+.btn-primary:hover{background:linear-gradient(180deg,var(--blue-700),var(--blue-600)); transform:translateY(-2px)}
+.btn-secondary{background:#f1f3f5; color:var(--text-dark); border:1px solid #e9ecef}
+
+/* Result page */
+.result-badge{font-size:1.6rem; font-weight:700; padding:10px 14px; border-radius:10px; display:inline-block}
+.result-approved{color:#0f5132; background:#d1e7dd; border:1px solid #badbcc}
+.result-rejected{color:#842029; background:#f8d7da; border:1px solid #f5c2c7}
+
+/* Images and charts */
+.img-fluid{max-width:100%; height:auto; display:block; margin:0 auto}
+
+/* Footer */
+footer{padding:28px 0; text-align:center; color:var(--muted-text)}
+
+/* Utility spacing */
+.mb-2{margin-bottom:.5rem}
+.mb-3{margin-bottom:1rem}
+.mt-3{margin-top:1rem}
+
+/* Dashboard/Admin layout */
+.dashboard-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+.chart-card{padding:12px; border-radius:10px; background:var(--card-bg); box-shadow:0 8px 20px rgba(2,6,23,0.04); text-align:center}
+
+/* Responsive */
+@media (max-width: 992px){
+	.hero-left, .hero-right{flex-basis:100%}
+	.hero{gap:18px}
+}
+@media (max-width: 576px){
+	.hero-title{font-size:1.8rem}
+	.container, .container-hero{padding:0 12px}
+}
+
+/* Accessibility focus styles */
+button:focus, a:focus, input:focus{box-shadow:0 0 0 6px rgba(13,110,253,0.06); outline:none}
+
+/* Small helpers */
+.text-muted-weak{color:var(--muted-text)}
+.small-center{text-align:center}
+
+/* End of stylesheet */
+
+/* Hero full-width background and overlay */
+.hero-full{position:relative; overflow:hidden}
+.hero-bg{position:absolute; inset:0; background-image:url('/static/hero-bg.jpg'); background-size:cover; background-position:center; filter:contrast(0.9) brightness(0.35)}
+.hero-overlay{position:absolute; inset:0; background:linear-gradient(90deg, rgba(13,110,253,0.75), rgba(10,88,202,0.6)); mix-blend-mode:multiply}
+.hero-full .container-hero{position:relative; z-index:2; padding-top:60px; padding-bottom:80px}
+.quote-card{background:#fff; padding:22px; border-radius:10px; box-shadow:0 12px 40px rgba(2,6,23,0.12); max-width:380px}
+.quote-card h5{font-weight:700; margin-bottom:6px}
+.quote-card input.form-control{border-radius:6px}
+
+/* Hero image card style */
+.hero-image-card{max-width:420px; background:rgba(255,255,255,0.95); padding:12px; border-radius:12px; box-shadow:0 12px 30px rgba(2,6,23,0.12)}
+.hero-image-card img{display:block; width:100%; height:auto; border-radius:8px}
+
+/* Make hero content lighter text to sit on overlay */
+.hero-full .hero-left, .hero-full .hero-right{color:#fff}
+.hero-full .hero-title{color:#fff}
+.hero-full .hero-lead{color:rgba(255,255,255,0.9)}
+.hero-full .info-card{background:transparent; border:none; box-shadow:none}
+
+/* Reduce footer presence for hero layout */
+footer{margin-top:40px}

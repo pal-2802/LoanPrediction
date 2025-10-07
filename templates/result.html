@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Loan Prediction Result</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            {% if result == 'Approved' %}
+                                <h1 class="text-success">✅ Loan Approved</h1>
+                            {% elif result == 'Rejected' %}
+                                <h1 class="text-danger">❌ Loan Rejected</h1>
+                            {% else %}
+                                <h1>{{ result }}</h1>
+                            {% endif %}
+
+                            {% if probability is not none %}
+                                <p class="lead mt-3">Probability: <strong>{{ (probability * 100) | round(2) }}%</strong></p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h3>Feature Importance</h3>
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <img src="/static/shap_summary.png" alt="Feature importance (SHAP)" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2">
+                        <a href="/" class="btn btn-secondary">Back to Home</a>
+                        <a href="/predict" class="btn btn-primary">Try another</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
